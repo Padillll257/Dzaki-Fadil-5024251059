@@ -73,44 +73,47 @@ int main(int argc, char ** argv)
 //*********************************************************************************************************************
 int yearsOld(tm* inputTgl, tm* currentTgl)
 {
-    return 0;
+    tm tempInput = *inputTgl;
+    tm tempCurrent = *currentTgl;
+    mktime(&tempInput);
+    mktime(&tempCurrent);
+    int years = tempCurrent.tm_year - tempInput.tm_year;
+    if (tempCurrent.tm_mon < tempInput.tm_mon ||
+       (tempCurrent.tm_mon == tempInput.tm_mon && tempCurrent.tm_mday < tempInput.tm_mday)){
+        years--;
+    }
+
+    return years;
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
 int monthsOld(tm* inputTgl, tm* currentTgl)
 {
-    return 0;
+    tm tempInput = *inputTgl;
+    tm tempCurrent = *currentTgl;
+    mktime(&tempInput);
+    mktime(&tempCurrent);
+    int years = tempCurrent.tm_year - tempInput.tm_year;
+    int months = tempCurrent.tm_mon - tempInput.tm_mon;
+    int totalMonths = years * 12 + months;
+    if (tempCurrent.tm_mday < tempInput.tm_mday){
+        totalMonths--;
+    }
+
+    return totalMonths;
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
 string dayOfDate(tm* inputTgl)
 {
-    return "RET";
+    tm tempInput = *inputTgl;
+    mktime(&tempInput);
+    string days[] = {
+        "Minggu", "Senin", "Selasa",
+        "Rabu", "Kamis", "Jumat", "Sabtu"
+    };
+    return days[tempInput.tm_wday];
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
